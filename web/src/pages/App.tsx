@@ -1,23 +1,46 @@
 import { useState } from 'react';
 import Snackbar from '@mui/material/Snackbar';
+import { createLottery } from '../api/createLottery';
 import FAButton from '../components/FAButton';
 import AddLottaryModal from '../components/AddLottaryModal';
 
 function App() {
   const [addModalOpen, setAddModalOpen] = useState(false);
+  const [addLotteryLoading, setAddLotteryLoading] = useState(false);
+  const [addLotteryError, setAddLotteryError] = useState<string | undefined>();
   const [successSnackbarOpen, setSuccessSnackbarOpen] = useState(false);
 
   return (
     <>
-      <FAButton onClick={() => setAddModalOpen(true)} />
+      <FAButton
+        onClick={() => {
+          setAddLotteryError(undefined);
+          setAddModalOpen(true);
+        }}
+      />
       <AddLottaryModal
         open={addModalOpen}
-        onClose={() => setAddModalOpen(false)}
-        onSubmit={() => {
+        onClose={() => {
+          setAddLotteryError(undefined);
           setAddModalOpen(false);
-          setSuccessSnackbarOpen(true);
         }}
-        loading={false}
+        onSubmit={async (values) => {
+          setAddLotteryError(undefined);
+          setAddLotteryLoading(true);
+          try {
+            await createLottery(values);
+            setAddModalOpen(false);
+            setSuccessSnackbarOpen(true);
+          } catch (e) {
+            setAddLotteryError(
+              e instanceof Error ? e.message : 'Failed to create lottery',
+            );
+          } finally {
+            setAddLotteryLoading(false);
+          }
+        }}
+        loading={addLotteryLoading}
+        error={addLotteryError}
       />
       <Snackbar
         open={successSnackbarOpen}

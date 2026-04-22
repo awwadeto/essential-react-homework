@@ -24,7 +24,7 @@ export type LotteryFormValues = {
 interface Props {
   open: boolean;
   onClose: () => void;
-  onSubmit: (values: LotteryFormValues) => void;
+  onSubmit: (values: LotteryFormValues) => void | Promise<void>;
   loading: boolean;
   error?: string;
 }
@@ -75,8 +75,8 @@ export default function AddLottaryModal({
           validateOnMount
           validateOnBlur
           validateOnChange
-          onSubmit={(values) => {
-            onSubmit(values);
+          onSubmit={async (values) => {
+            await onSubmit(values);
           }}
         >
           {({ isValid }) => (
