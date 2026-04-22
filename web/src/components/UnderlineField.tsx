@@ -7,11 +7,13 @@ const errorColor = '#a52a2a';
 export type UnderlineFieldProps = FieldHookConfig<string> & {
   label: string;
   disabled?: boolean;
+  placeholder?: string;
 };
 
 export default function UnderlineField({
   label,
   disabled,
+  placeholder,
   ...props
 }: UnderlineFieldProps) {
   const [field, meta] = useField(props);
@@ -36,6 +38,7 @@ export default function UnderlineField({
         id={field.name}
         {...field}
         disabled={disabled}
+        placeholder={placeholder}
         sx={{
           display: 'block',
           width: '100%',
